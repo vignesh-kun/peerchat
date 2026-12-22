@@ -12,9 +12,25 @@ const roomCodeEl = document.getElementById("room-code");
 const muteBtn = document.getElementById("mute-btn");
 const camBtn = document.getElementById("cam-btn");
 
-const rtcConfig = {
-    iceServers: [{ urls: "stun:stun.l.google.com:19302" }],
-};
+let iceServers = [{ urls: "stun:stun.l.google.com:19302" }];
+
+async function loadIceServers() {
+    try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 5000);
+        const response = await fetch("/api/turn-credentials", { signal: controller.signal });
+        clearTimeout(timer);
+        if (!response.ok) {
+            return;
+        }
+        const data = await response.json();
+        if (data && Array.isArray(data.iceServers) && data.iceServers.length > 0) {
+            iceServers = data.iceServers;
+        }
+    } catch (err) {
+        console.warn("Could not load TURN credentials. Using public STUN only.", err);
+    }
+}
 
 let localStream = null;
 let ws = null;
@@ -234,8 +250,9 @@ async function handleSignal(message) {
 
 async function createPeerConnection() {
     closePeerConnection();
+    await loadIceServers();
 
-    pc = new RTCPeerConnection(rtcConfig);
+    pc = new RTCPeerConnection({ iceServers });
 
     localStream.getTracks().forEach((track) => {
         pc.addTrack(track, localStream);

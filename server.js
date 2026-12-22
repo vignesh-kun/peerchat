@@ -7,6 +7,7 @@ const path = require("path");
 const { WebSocketServer } = require("ws");
 const { attachSignaling } = require("./lib/signaling");
 const { createStore } = require("./lib/store");
+const { handleTurnCredentialsRequest } = require("./lib/turn");
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || "127.0.0.1";
@@ -30,6 +31,11 @@ const server = http.createServer((req, res) => {
     if (url.pathname === "/") {
         res.writeHead(302, { Location: "/index.html" });
         res.end();
+        return;
+    }
+
+    if (url.pathname === "/api/turn-credentials") {
+        handleTurnCredentialsRequest(req, res);
         return;
     }
 
