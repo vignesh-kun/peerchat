@@ -8,18 +8,7 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-    <div class="lobby" id="lobby">
-        <h1>PeerChat</h1>
-        <p>Start a video call and share the room code with the other person.</p>
-        <button id="create-room" class="btn primary">Create room</button>
-        <div class="join-row">
-            <input id="room-input" placeholder="Room code" maxlength="32" autocomplete="off">
-            <button id="join-room" class="btn">Join</button>
-        </div>
-        <p id="lobby-error" class="error" role="alert"></p>
-    </div>
-
-    <div class="call" id="call" hidden>
+    <div class="call" id="call">
         <div class="players">
             <div class="player">
                 <h2>You</h2>
@@ -32,17 +21,13 @@
         </div>
 
         <div class="topbar">
-            <span id="status">Connecting...</span>
-            <span class="room-info">
-                Room: <strong id="room-code"></strong>
-                <button id="copy-link" class="btn small">Copy link</button>
-            </span>
+            <span id="status">Starting camera...</span>
+            <button id="retry-btn" class="btn small" hidden>Try again</button>
         </div>
 
         <div class="controls">
             <button id="mute-btn" class="btn">Mute</button>
             <button id="cam-btn" class="btn">Stop video</button>
-            <button id="leave-btn" class="btn danger">Leave</button>
         </div>
     </div>
 </body>
